@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Special Gift For Lolyyy 🎁</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #7a121b 0%, #42070d 60%, #240307 100%);
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+      overflow: hidden;
+      padding: 20px;
+      position: relative;
+    }
+
+    /* Snow & Sparkles */
+    .snow-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .flake {
+      position: absolute;
+      top: -10px;
+      color: rgba(255, 224, 150, 0.75);
+      animation: fall linear infinite;
+      user-select: none;
+    }
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+      }
+    }
+
+    .card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 390px;
+      background: rgba(58, 7, 13, 0.65);
+      border: 1px solid rgba(242, 201, 76, 0.35);
+      backdrop-filter: blur(10px);
+      border-radius: 26px;
+      padding: 36px 26px 32px;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+      transition: transform 0.6s ease, opacity 0.6s ease;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 2rem;
+      color: #f7d774;
+      margin-bottom: 6px;
+      text-shadow: 0 2px 12px rgba(247, 215, 116, 0.35);
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: #f3e5d8;
+      opacity: 0.92;
+      margin-bottom: 30px;
+      line-height: 1.5;
+    }
+
+    /* Gift Box */
+    .gift-stage {
+      position: relative;
+      width: 140px;
+      height: 130px;
+      margin: 0 auto 28px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .gift-wrapper {
+      position: relative;
+      width: 120px;
+      height: 105px;
+      animation: float 2.8s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .gift-box {
+      position: relative;
+      width: 120px;
+      height: 82px;
+      background: linear-gradient(145deg, #c2182b, #8b0d1b);
+      border-radius: 0 0 12px 12px;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45), inset 0 0 0 2px rgba(247, 215, 116, 0.25);
+    }
+
+    .gift-box::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 22px;
+      height: 100%;
+      background: linear-gradient(180deg, #fae08c, #d4a017);
+    }
+
+    .gift-lid {
+      position: absolute;
+      top: 0;
+      left: -8px;
+      width: 136px;
+      height: 28px;
+      background: linear-gradient(145deg, #d92036, #991020);
+      border-radius: 8px;
+      box-shadow: 0 5px 12px rgba(0,0,0,0.35);
+      z-index: 3;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s ease;
+    }
+
+    .gift-lid::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 22px;
+      height: 100%;
+      background: linear-gradient(180deg, #fae08c, #d4a017);
+    }
+
+    .bow {
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 54px;
+      height: 24px;
+      z-index: 4;
+    }
+    .bow::before, .bow::after {
+      content: '';
+      position: absolute;
+      width: 28px;
+      height: 22px;
+      border: 5px solid #f7d774;
+      border-radius: 50% 50% 0 50%;
+      transform: rotate(-18deg);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+    .bow::after {
+      right: 0;
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(18deg);
+    }
+
+    .glow {
+      position: absolute;
+      top: 25px;
+      left: 50%;
+      transform: translateX(-50%) scale(0.2);
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 224, 130, 0.95) 0%, rgba(255, 215, 0, 0) 70%);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.7s ease;
+    }
+
+    /* Opened State */
+    .opened .gift-wrapper {
+      animation: none;
+    }
+    .opened .gift-lid {
+      transform: translateY(-95px) rotate(-22deg);
+      opacity: 0;
+    }
+    .opened .glow {
+      opacity: 1;
+      transform: translateX(-50%) scale(2.4);
+    }
+
+    /* Form */
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    input[type="password"] {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(247, 215, 116, 0.45);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-size: 1rem;
+      text-align: center;
+      letter-spacing: 4px;
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+    input[type="password"]::placeholder {
+      letter-spacing: 0.5px;
+      color: rgba(255, 238, 210, 0.6);
+      font-size: 0.9rem;
+    }
+    input[type="password"]:focus {
+      border-color: #f7d774;
+      box-shadow: 0 0 14px rgba(247, 215, 116, 0.35);
+    }
+
+    button {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #f9e18b, #d4a017);
+      color: #3a070d;
+      font-weight: 600;
+      font-size: 0.98rem;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(212, 160, 23, 0.35);
+      transition: transform 0.2s, filter 0.2s;
+    }
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .error {
+      color: #ff9ea6;
+      font-size: 0.84rem;
+      min-height: 20px;
+      margin-top: 8px;
+    }
+
+    .shake {
+      animation: shake 0.4s ease;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      pointer-events: none;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+  <div class="snow-container" id="snow"></div>
+
+  <div class="card" id="card">
+    <h1>Happy New Year, Lolyyy</h1>
+    <p class="subtitle">I wrapped our sweetest 365 days in one little box.<br>Enter the secret code to unwrap your gift ✨</p>
+
+    <div class="gift-stage" id="giftStage">
+      <div class="gift-wrapper">
+        <div class="glow"></div>
+        <div class="gift-lid">
+          <div class="bow"></div>
+        </div>
+        <div class="gift-box" style="margin-top: 23px;"></div>
+      </div>
+    </div>
+
+    <form id="unlockForm" class="input-group">
+      <input type="password" id="passwordInput" inputmode="numeric" placeholder="Enter password..." required />
+      <button type="submit">Unwrap Gift 🎁</button>
+    </form>
+    <div class="error" id="errorMsg"></div>
+  </div>
+
+  <script>
+    const SECRET_PASSWORD = "2007";
+    const TARGET_URL = "https://happy-new-year-lolyyy.canva.link";
+
+    // Falling snow / sparkles
+    const snow = document.getElementById("snow");
+    const symbols = ["✦", "❄", "✨", "•"];
+    for (let i = 0; i < 28; i++) {
+      const f = document.createElement("span");
+      f.className = "flake";
+      f.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      f.style.left = Math.random() * 100 + "vw";
+      f.style.fontSize = (Math.random() * 12 + 8) + "px";
+      f.style.animationDuration = (Math.random() * 6 + 6) + "s";
+      f.style.animationDelay = Math.random() * 5 + "s";
+      f.style.opacity = Math.random() * 0.6 + 0.3;
+      snow.appendChild(f);
+    }
+
+    function launchConfetti() {
+      const colors = ["#f7d774", "#ff4d6d", "#fff5d6", "#d4a017", "#ff8fa3"];
+      for (let i = 0; i < 70; i++) {
+        const c = document.createElement("div");
+        c.className = "confetti";
+        c.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        c.style.left = "50vw";
+        c.style.top = "45vh";
+        document.body.appendChild(c);
+
+        const angle = Math.random() * Math.PI * 2;
+        const velocity = Math.random() * 260 + 80;
+        const tx = Math.cos(angle) * velocity;
+        const ty = Math.sin(angle) * velocity - 80;
+        const rot = Math.random() * 720 - 360;
+
+        c.animate(
+          [
+            { transform: "translate(0, 0) rotate(0deg)", opacity: 1 },
+            { transform: `translate(${tx}px, ${ty}px) rotate(${rot}deg)`, opacity: 0 }
+          ],
+          { duration: 1200 + Math.random() * 400, easing: "cubic-bezier(0.16, 1, 0.3, 1)" }
+        ).onfinish = () => c.remove();
+      }
+    }
+
+    const form = document.getElementById("unlockForm");
+    const input = document.getElementById("passwordInput");
+    const errorMsg = document.getElementById("errorMsg");
+    const giftStage = document.getElementById("giftStage");
+    const card = document.getElementById("card");
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (input.value.trim() === SECRET_PASSWORD) {
+        errorMsg.textContent = "";
+        giftStage.classList.add("opened");
+        launchConfetti();
+        setTimeout(() => {
+          card.style.opacity = "0";
+          card.style.transform = "scale(1.06)";
+        }, 900);
+        setTimeout(() => {
+          window.location.href = TARGET_URL;
+        }, 1450);
+      } else {
+        errorMsg.textContent = "Oops! Try again ❤️";
+        card.classList.remove("shake");
+        void card.offsetWidth;
+        card.classList.add("shake");
+        input.value = "";
+        input.focus();
+      }
+    });
+  </script>
+</body>
+</html>
