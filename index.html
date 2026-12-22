@@ -1,365 +1,152 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>A Special Gift For Lolyyy 🎁</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy New Year Lolyyy 🎁</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: radial-gradient(circle at top, #7a121b 0%, #42070d 60%, #240307 100%);
-      font-family: 'Poppins', sans-serif;
+      background-color: #5c0a0a;
       color: #fff;
-      overflow: hidden;
-      padding: 20px;
-      position: relative;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
     }
 
-    /* Snow & Sparkles */
-    .snow-container {
+    #lock-screen {
       position: fixed;
       inset: 0;
-      pointer-events: none;
-      z-index: 0;
-    }
-    .flake {
-      position: absolute;
-      top: -10px;
-      color: rgba(255, 224, 150, 0.75);
-      animation: fall linear infinite;
-      user-select: none;
-    }
-    @keyframes fall {
-      to {
-        transform: translateY(110vh) rotate(360deg);
-      }
-    }
-
-    .card {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      max-width: 390px;
-      background: rgba(58, 7, 13, 0.65);
-      border: 1px solid rgba(242, 201, 76, 0.35);
-      backdrop-filter: blur(10px);
-      border-radius: 26px;
-      padding: 36px 26px 32px;
-      text-align: center;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
-      transition: transform 0.6s ease, opacity 0.6s ease;
-    }
-
-    h1 {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 2rem;
-      color: #f7d774;
-      margin-bottom: 6px;
-      text-shadow: 0 2px 12px rgba(247, 215, 116, 0.35);
-    }
-
-    .subtitle {
-      font-size: 0.9rem;
-      color: #f3e5d8;
-      opacity: 0.92;
-      margin-bottom: 30px;
-      line-height: 1.5;
-    }
-
-    /* Gift Box */
-    .gift-stage {
-      position: relative;
-      width: 140px;
-      height: 130px;
-      margin: 0 auto 28px;
+      background: radial-gradient(circle at center, #7b1113 0%, #3d0404 100%);
       display: flex;
-      align-items: flex-end;
+      flex-direction: column;
+      align-items: center;
       justify-content: center;
+      padding: 20px;
+      text-align: center;
+      z-index: 100;
+      transition: opacity 0.6s ease, transform 0.6s ease;
     }
-
-    .gift-wrapper {
-      position: relative;
-      width: 120px;
-      height: 105px;
-      animation: float 2.8s ease-in-out infinite;
-    }
-
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-7px); }
-    }
-
-    .gift-box {
-      position: relative;
-      width: 120px;
-      height: 82px;
-      background: linear-gradient(145deg, #c2182b, #8b0d1b);
-      border-radius: 0 0 12px 12px;
-      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45), inset 0 0 0 2px rgba(247, 215, 116, 0.25);
-    }
-
-    .gift-box::before {
-      content: '';
-      position: absolute;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 22px;
-      height: 100%;
-      background: linear-gradient(180deg, #fae08c, #d4a017);
-    }
-
-    .gift-lid {
-      position: absolute;
-      top: 0;
-      left: -8px;
-      width: 136px;
-      height: 28px;
-      background: linear-gradient(145deg, #d92036, #991020);
-      border-radius: 8px;
-      box-shadow: 0 5px 12px rgba(0,0,0,0.35);
-      z-index: 3;
-      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s ease;
-    }
-
-    .gift-lid::before {
-      content: '';
-      position: absolute;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 22px;
-      height: 100%;
-      background: linear-gradient(180deg, #fae08c, #d4a017);
-    }
-
-    .bow {
-      position: absolute;
-      top: -20px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 54px;
-      height: 24px;
-      z-index: 4;
-    }
-    .bow::before, .bow::after {
-      content: '';
-      position: absolute;
-      width: 28px;
-      height: 22px;
-      border: 5px solid #f7d774;
-      border-radius: 50% 50% 0 50%;
-      transform: rotate(-18deg);
-      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
-    }
-    .bow::after {
-      right: 0;
-      border-radius: 50% 50% 50% 0;
-      transform: rotate(18deg);
-    }
-
-    .glow {
-      position: absolute;
-      top: 25px;
-      left: 50%;
-      transform: translateX(-50%) scale(0.2);
-      width: 110px;
-      height: 110px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 224, 130, 0.95) 0%, rgba(255, 215, 0, 0) 70%);
+    #lock-screen.hidden {
       opacity: 0;
+      transform: scale(1.05);
       pointer-events: none;
-      transition: all 0.7s ease;
     }
-
-    /* Opened State */
-    .opened .gift-wrapper {
-      animation: none;
+    .gift-icon {
+      font-size: 72px;
+      margin-bottom: 16px;
+      animation: bounce 2s infinite;
     }
-    .opened .gift-lid {
-      transform: translateY(-95px) rotate(-22deg);
-      opacity: 0;
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
     }
-    .opened .glow {
-      opacity: 1;
-      transform: translateX(-50%) scale(2.4);
-    }
-
-    /* Form */
+    h1 { font-size: 24px; margin-bottom: 8px; color: #f8d486; }
+    p { font-size: 15px; opacity: 0.9; margin-bottom: 20px; }
     .input-group {
       display: flex;
       flex-direction: column;
       gap: 12px;
-    }
-
-    input[type="password"] {
       width: 100%;
-      padding: 13px 16px;
-      border-radius: 14px;
-      border: 1.5px solid rgba(247, 215, 116, 0.45);
-      background: rgba(255, 255, 255, 0.1);
+      max-width: 260px;
+    }
+    input[type="password"] {
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 2px solid #f8d486;
+      background: rgba(255,255,255,0.12);
       color: #fff;
-      font-size: 1rem;
+      font-size: 18px;
       text-align: center;
-      letter-spacing: 4px;
+      letter-spacing: 6px;
       outline: none;
-      transition: border-color 0.25s, box-shadow 0.25s;
     }
     input[type="password"]::placeholder {
-      letter-spacing: 0.5px;
-      color: rgba(255, 238, 210, 0.6);
-      font-size: 0.9rem;
+      letter-spacing: normal;
+      color: rgba(255,255,255,0.6);
+      font-size: 14px;
     }
-    input[type="password"]:focus {
-      border-color: #f7d774;
-      box-shadow: 0 0 14px rgba(247, 215, 116, 0.35);
-    }
-
     button {
-      width: 100%;
-      padding: 13px;
+      padding: 12px;
+      border-radius: 12px;
       border: none;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #f9e18b, #d4a017);
-      color: #3a070d;
-      font-weight: 600;
-      font-size: 0.98rem;
+      background: #f8d486;
+      color: #4a0606;
+      font-size: 16px;
+      font-weight: bold;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(212, 160, 23, 0.35);
-      transition: transform 0.2s, filter 0.2s;
     }
-    button:active {
-      transform: scale(0.97);
-    }
-
-    .error {
-      color: #ff9ea6;
-      font-size: 0.84rem;
-      min-height: 20px;
-      margin-top: 8px;
+    #error-msg {
+      color: #ffb3b3;
+      font-size: 13px;
+      margin-top: 10px;
+      min-height: 18px;
     }
 
-    .shake {
-      animation: shake 0.4s ease;
+    #gallery {
+      display: none;
+      width: 100%;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 0;
+      background-color: #5c0a0a;
     }
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      20%, 60% { transform: translateX(-8px); }
-      40%, 80% { transform: translateX(8px); }
+    #gallery.show {
+      display: block;
     }
-
-    .confetti {
-      position: fixed;
-      width: 10px;
-      height: 10px;
-      border-radius: 2px;
-      pointer-events: none;
-      z-index: 10;
+    #gallery img {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin: 0;
+      padding: 0;
     }
   </style>
 </head>
 <body>
-  <div class="snow-container" id="snow"></div>
 
-  <div class="card" id="card">
-    <h1>Happy New Year, Lolyyy</h1>
-    <p class="subtitle">I wrapped our sweetest 365 days in one little box.<br>Enter the secret code to unwrap your gift ✨</p>
-
-    <div class="gift-stage" id="giftStage">
-      <div class="gift-wrapper">
-        <div class="glow"></div>
-        <div class="gift-lid">
-          <div class="bow"></div>
-        </div>
-        <div class="gift-box" style="margin-top: 23px;"></div>
-      </div>
+  <div id="lock-screen">
+    <div class="gift-icon">🎁</div>
+    <h1>Happy New Year, Lolyyy!</h1>
+    <p>اكتبي الباسورد عشان تفتحي هديتك</p>
+    <div class="input-group">
+      <input type="password" id="pass-input" inputmode="numeric" placeholder="الباسورد...">
+      <button onclick="unlock()">افتحي الهدية</button>
     </div>
+    <div id="error-msg"></div>
+  </div>
 
-    <form id="unlockForm" class="input-group">
-      <input type="password" id="passwordInput" inputmode="numeric" placeholder="Enter password..." required />
-      <button type="submit">Unwrap Gift 🎁</button>
-    </form>
-    <div class="error" id="errorMsg"></div>
+  <div id="gallery">
+    <img src="png.1.PNG" alt="Page 1">
+    <img src="png.2.PNG" alt="Page 2">
+    <img src="png.3.PNG" alt="Page 3">
+    <img src="png.4.PNG" alt="Page 4">
+    <img src="png.5.PNG" alt="Page 5">
+    <img src="png.6.PNG" alt="Page 6">
   </div>
 
   <script>
-    const SECRET_PASSWORD = "2007";
-    const TARGET_URL = "https://happy-new-year-lolyyy.canva.link";
+    const input = document.getElementById('pass-input');
+    const errorMsg = document.getElementById('error-msg');
+    const lockScreen = document.getElementById('lock-screen');
+    const gallery = document.getElementById('gallery');
 
-    // Falling snow / sparkles
-    const snow = document.getElementById("snow");
-    const symbols = ["✦", "❄", "✨", "•"];
-    for (let i = 0; i < 28; i++) {
-      const f = document.createElement("span");
-      f.className = "flake";
-      f.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-      f.style.left = Math.random() * 100 + "vw";
-      f.style.fontSize = (Math.random() * 12 + 8) + "px";
-      f.style.animationDuration = (Math.random() * 6 + 6) + "s";
-      f.style.animationDelay = Math.random() * 5 + "s";
-      f.style.opacity = Math.random() * 0.6 + 0.3;
-      snow.appendChild(f);
-    }
-
-    function launchConfetti() {
-      const colors = ["#f7d774", "#ff4d6d", "#fff5d6", "#d4a017", "#ff8fa3"];
-      for (let i = 0; i < 70; i++) {
-        const c = document.createElement("div");
-        c.className = "confetti";
-        c.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-        c.style.left = "50vw";
-        c.style.top = "45vh";
-        document.body.appendChild(c);
-
-        const angle = Math.random() * Math.PI * 2;
-        const velocity = Math.random() * 260 + 80;
-        const tx = Math.cos(angle) * velocity;
-        const ty = Math.sin(angle) * velocity - 80;
-        const rot = Math.random() * 720 - 360;
-
-        c.animate(
-          [
-            { transform: "translate(0, 0) rotate(0deg)", opacity: 1 },
-            { transform: `translate(${tx}px, ${ty}px) rotate(${rot}deg)`, opacity: 0 }
-          ],
-          { duration: 1200 + Math.random() * 400, easing: "cubic-bezier(0.16, 1, 0.3, 1)" }
-        ).onfinish = () => c.remove();
-      }
-    }
-
-    const form = document.getElementById("unlockForm");
-    const input = document.getElementById("passwordInput");
-    const errorMsg = document.getElementById("errorMsg");
-    const giftStage = document.getElementById("giftStage");
-    const card = document.getElementById("card");
-
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (input.value.trim() === SECRET_PASSWORD) {
-        errorMsg.textContent = "";
-        giftStage.classList.add("opened");
-        launchConfetti();
-        setTimeout(() => {
-          card.style.opacity = "0";
-          card.style.transform = "scale(1.06)";
-        }, 900);
-        setTimeout(() => {
-          window.location.href = TARGET_URL;
-        }, 1450);
+    function unlock() {
+      if (input.value.trim() === '2007') {
+        lockScreen.classList.add('hidden');
+        gallery.classList.add('show');
+        window.scrollTo(0, 0);
       } else {
-        errorMsg.textContent = "Oops! Try again ❤️";
-        card.classList.remove("shake");
-        void card.offsetWidth;
-        card.classList.add("shake");
-        input.value = "";
+        errorMsg.textContent = 'الباسورد غلط، جربي تاني ❤️';
+        input.value = '';
         input.focus();
       }
+    }
+
+    input.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') unlock();
     });
   </script>
+
 </body>
 </html>
